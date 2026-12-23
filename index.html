@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="de" data-papier="1">
+<head>
+<meta charset="utf-8">
+<title>Dein Geschenk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Sieben kurze Fragen für ein Geschenk, das wirklich passt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gonzengreen.github.io/geschenk/">
+<meta property="og:image" content="https://gonzengreen.github.io/geschenk/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:title" content="Dein Geschenk ist noch leer.">
+<meta property="og:description" content="Ich brauche zwei Minuten von dir, damit etwas Passendes reinkommt.">
+<meta name="theme-color" content="#c8102e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://form.taxi; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='11' width='26' height='18' rx='2' fill='%23c8102e'/%3E%3Cpath d='M13 11h6v18h-6z' fill='%23fff'/%3E%3Cpath d='M16 11C12 3 4 3 6 8c1 2 6 3 10 3 4 0 9-1 10-3 2-5-6-5-10 3z' fill='%23ffb6c8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --grund:#c8102e; --tisch:#a30b24; --schrift:#fff; --leise:#ffe1e7;
+  --papier:#ffb6c8; --papier-oben:#ffd3de; --papier-seite:#e58ca5; --muster:#fff;
+  --band:#fff; --band-dunkel:#ead6dc;
+  --knopf:#fff; --knopf-schrift:#a30b24; --feld:#fff; --feld-schrift:#3a0711; --fokus:#ffd166;
+}
+:root[data-papier="2"]{
+  --grund:#12573f; --tisch:#0b3f2d; --leise:#d3e9df;
+  --papier:#d62839; --papier-oben:#ea5463; --papier-seite:#a51b2a; --muster:#fff;
+  --band:#fbf7ec; --band-dunkel:#dcd4bf;
+  --knopf-schrift:#0b3f2d; --feld-schrift:#0b2a20; --fokus:#ffb3bd;
+}
+:root[data-papier="3"]{
+  --grund:#cfe8f6; --tisch:#aed4e9; --schrift:#0c2a44; --leise:#23435f;
+  --papier:#1c58c6; --papier-oben:#4a83e6; --papier-seite:#123f94; --muster:#fff;
+  --band:#e5322d; --band-dunkel:#b1201c;
+  --knopf:#0c2a44; --knopf-schrift:#fff; --feld-schrift:#0c2a44; --fokus:#e5322d;
+}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:var(--grund);color-scheme:light;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;background:var(--tisch);color:var(--schrift);
+  font:500 17px/1.5 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;
+}
+#app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+.bild{--oben:0px;position:relative;height:clamp(170px,33vh,340px);height:clamp(170px,33dvh,340px);padding-top:var(--oben);background:linear-gradient(var(--grund) 0 calc(79% + var(--oben)*.21),var(--tisch) 0)}
+[data-seite=frage] .bild{--oben:38px;height:clamp(150px,31vh,340px);height:clamp(150px,31dvh,340px)}
+[data-seite=danke] .bild{height:clamp(240px,48vh,460px);height:clamp(240px,48dvh,460px)}
+#paket{display:block;width:100%;height:100%}
+.kopf{
+  position:absolute;inset:calc(8px + env(safe-area-inset-top,0px)) 12px auto;
+  display:flex;justify-content:space-between;align-items:center;min-height:44px;
+}
+.kopf p{margin-left:auto;padding-right:8px;font-weight:700}
+form{
+  width:100%;max-width:560px;margin-inline:auto;display:flex;
+  padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px));
+}
+#inhalt{flex:1;display:flex;flex-direction:column;gap:14px}
+h1{font-size:clamp(28px,7.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.01em;text-wrap:balance;outline:0}
+.leise{color:var(--leise)}
+.klein{font-size:14px;line-height:1.45}
+.tasten{margin-top:auto;padding-top:8px;display:grid;gap:4px}
+button,.knopf{font:inherit;cursor:pointer;border:0;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.knopf{
+  display:block;width:100%;min-height:56px;padding:14px 18px;text-align:center;text-decoration:none;
+  background:var(--knopf);color:var(--knopf-schrift);font-size:19px;font-weight:800;
+}
+.knopf:disabled{opacity:.45;cursor:default}
+.text{background:none;color:inherit;min-height:48px;padding:8px 10px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:center}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wahl button{
+  min-height:104px;padding:14px;text-align:left;font-weight:800;line-height:1.2;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  background:var(--knopf);color:var(--knopf-schrift);
+}
+.wahl button[aria-pressed=true]{outline:4px solid var(--fokus);outline-offset:-4px}
+.wahl svg{width:34px;height:34px;fill:currentColor}
+textarea{
+  width:100%;min-height:116px;resize:vertical;padding:14px 16px;border:0;border-radius:12px;
+  background:var(--feld);color:var(--feld-schrift);font:inherit;font-size:18px;
+}
+:focus-visible{outline:4px solid var(--fokus);outline-offset:2px}
+h1:focus-visible{outline:0}
+
+@media (max-height:600px){
+  [data-seite=start] .bild{height:124px}
+  [data-seite=frage] .bild{height:122px}
+  form{padding-top:14px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  #inhalt{gap:10px}
+  textarea{min-height:92px}
+}
+
+/* Der Anhänger auf der Startseite */
+.schild{position:relative;padding:14px 20px 12px 54px;background:#fff;color:#2b2b2b;
+  clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 calc(100% - 24px),0 24px)}
+.schild::before{content:"";position:absolute;left:19px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--tisch)}
+.schild label,.schild p{display:flex;align-items:baseline;gap:10px;font-size:16px}
+.schild input,.schild b{flex:1;font:700 26px/1.3 "Bradley Hand","Segoe Print",Noteworthy,casual,cursive;color:#1a1a1a}
+.schild input{border:0;border-bottom:2px solid #b9b9b9;border-radius:0;background:none;padding:2px 0;outline:0}
+.schild input:focus{border-bottom-color:var(--grund);box-shadow:0 2px 0 var(--grund)}
+:root[data-papier="3"] .schild input:focus{border-bottom-color:#1c58c6;box-shadow:0 2px 0 #1c58c6}
+.schild input::placeholder{color:#8a8a8a;font-weight:400}
+
+/* Paketteile kommen mit jeder Antwort dazu */
+#paket [data-ab]{opacity:0;transform:translateY(-16px) scale(.94);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+#paket [data-ab].da{opacity:1;transform:none}
+#paket [data-bis]{transition:opacity .2s}
+#paket [data-bis].weg{opacity:0}
+#inhalt>*{animation:rein .28s both}
+@keyframes rein{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){#paket *,#inhalt>*{animation:none!important;transition:none!important}}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;padding:10px 16px;border-radius:10px;background:#111;color:#fff;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.an{opacity:1}
+.falle{position:absolute;left:-9999px}
+</style>
+</head>
+<body data-seite="start">
+<main id="app">
+  <div class="bild">
+    <svg id="paket" viewBox="0 0 360 300" role="img" aria-label="Ein Paket, das mit jeder Antwort ein Stück weiter eingepackt wird">
+      <defs>
+        <linearGradient id="innen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6238"/><stop offset="1" stop-color="#452b14"/></linearGradient>
+        <pattern id="punkte" width="30" height="30" patternUnits="userSpaceOnUse" fill="var(--muster)"><circle cx="8" cy="8" r="4"/><circle cx="23" cy="23" r="4"/></pattern>
+        <pattern id="punkte-vorn" href="#punkte" patternTransform="translate(60 130)"/>
+        <pattern id="punkte-oben" href="#punkte" patternTransform="matrix(1 0 -.78 .62 60 130)"/>
+        <pattern id="punkte-seite" href="#punkte" patternTransform="matrix(.78 -.62 0 1 250 130)"/>
+      </defs>
+      <path d="M52 281H252L306 240 344 250 276 292H66z" opacity=".22"/>
+
+      <!-- Karton -->
+      <path d="M60 130H250V280H60z" fill="#cf9f68"/>
+      <path d="M250 130 300 90V240L250 280z" fill="#a67642"/>
+      <g data-bis="0">
+        <path d="M110 90H300L290 54H122z" fill="#d9ad77"/>
+        <path d="M60 130 110 90H300L250 130z" fill="url(#innen)"/>
+        <path d="M60 130 110 90 70 66 16 108z" fill="#e4bb88"/>
+        <path d="M250 130 300 90 346 106 298 150z" fill="#b98850"/>
+        <path d="M60 130H250V178H60z" opacity=".14"/>
+        <path d="M60 130H250L264 166H46z" fill="#e4bb88"/>
+      </g>
+      <g data-ab="1">
+        <path d="M60 130 110 90H300L250 130z" fill="#dfb581"/>
+        <path d="M79 115 91 105H281L269 115z" fill="#f2dfc0"/>
+        <path d="M269 115 281 105V132L269 142z" fill="#dcc5a0"/>
+      </g>
+
+      <!-- Papier -->
+      <g data-ab="2">
+        <path d="M60 130H250V280H60z" fill="var(--papier)"/>
+        <path d="M250 130 300 90V240L250 280z" fill="var(--papier-seite)"/>
+        <path d="M60 130 110 90H300L250 130z" fill="var(--papier-oben)"/>
+        <g fill="var(--muster)">
+          <path d="M60 130H250V280H60z" fill="url(#punkte-vorn)"/>
+          <path d="M250 130 300 90V240L250 280z" fill="url(#punkte-seite)" opacity=".6"/>
+          <path d="M60 130 110 90H300L250 130z" fill="url(#punkte-oben)"/>
+        </g>
+      </g>
+
+      <!-- Band -->
+      <g data-ab="3">
+        <path d="M143 130H167V280H143z" fill="var(--band)"/>
+        <path d="M160 130H167V280H160z" fill="var(--band-dunkel)"/>
+        <path d="M143 130H167L217 90H193z" fill="var(--band)"/>
+      </g>
+      <g data-ab="4">
+        <path d="M79 115 91 105H281L269 115z" fill="var(--band)"/>
+        <path d="M269 115 281 105V255L269 265z" fill="var(--band-dunkel)"/>
+      </g>
+
+      <!-- Schleife -->
+      <g data-ab="5">
+        <path d="M180 113C166 90 120 40 90 56 62 72 106 112 180 113z" fill="var(--band)"/>
+        <path d="M160 103C146 88 116 64 103 71 92 78 122 100 160 103z" fill="var(--band-dunkel)"/>
+      </g>
+      <g data-ab="6">
+        <path d="M180 113C194 90 240 40 270 56 298 72 254 112 180 113z" fill="var(--band)"/>
+        <path d="M200 103C214 88 244 64 257 71 268 78 238 100 200 103z" fill="var(--band-dunkel)"/>
+      </g>
+      <g data-ab="7">
+        <path d="M178 110C160 128 138 134 112 150L122 154 124 165C148 148 172 138 186 116z" fill="var(--band)"/>
+        <path d="M182 110C200 126 222 132 248 146L238 151 237 162C212 146 190 136 174 116z" fill="var(--band)"/>
+        <path d="M182 118C190 150 196 160 206 176" fill="none" stroke="#5b4a3a" stroke-width="2"/>
+        <rect x="167" y="97" width="26" height="25" rx="9" fill="var(--band)"/>
+        <path d="M184 97h1a8 8 0 0 1 8 8v9a8 8 0 0 1-8 8h-1z" fill="var(--band-dunkel)"/>
+        <g transform="translate(192 166) rotate(9)">
+          <path d="M16 3H132V63H16L2 49V17z" opacity=".2"/>
+          <path d="M14 0H130V60H14L0 46V14z" fill="#fff"/>
+          <circle cx="14" cy="15" r="4.5" fill="#5b4a3a"/>
+          <text id="fuer" x="75" y="38" text-anchor="middle" fill="#1a1a1a" font-weight="700" font-family="'Bradley Hand','Segoe Print',Noteworthy,casual,cursive"></text>
+        </g>
+      </g>
+    </svg>
+    <div class="kopf"><button class="text" id="zurueck" type="button">Zurück</button><p id="stand"></p></div>
+  </div>
+  <form id="form" novalidate autocomplete="off">
+    <div id="inhalt"><noscript>Diese Seite braucht JavaScript.</noscript></div>
+    <input class="falle" id="falle" name="_gotcha" type="text" tabindex="-1" aria-hidden="true" autocomplete="off">
+  </form>
+</main>
+<p id="toast" role="status"></p>
+
+<script>
+"use strict";
+{
+// Formular-Code aus form.taxi (Sendeadresse https://form.taxi/s/CODE).
+const FORM_CODE = "5i2l9sns";
+
+// Auf dem Mac ist die Seite nur Vorschau und verschickt nichts. "" = Datei direkt geöffnet
+const LOKAL = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+const LESEN = "Etwas zum Lesen", BENUTZEN = "Etwas zum Benutzen", ERLEBEN = "Etwas zum Erleben", ZEIT = "Gemeinsame Zeit";
+const BILDER = {
+  [LESEN]: '<path d="M2 5c4-1.4 7-1 10 1v14c-3-2-6-2.400-10-1z"/><path d="M22 5c-4-1.4-7-1-10 1v14c3-2 6-2.400 10-1z" opacity=".55"/>',
+  [BENUTZEN]: '<path d="M3 5h13v11a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M16 8h2.500a3 3 0 0 1 0 6.500H16" fill="none" stroke="currentColor" stroke-width="2.200"/>',
+  [ERLEBEN]: '<path d="M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z"/><path d="M15 7.500v9" stroke="var(--knopf)" stroke-width="1.600" stroke-dasharray="2 1.500"/>',
+  [ZEIT]: '<circle cx="12" cy="12" r="10"/><path d="M12 6.500V12l3.500 2.500" fill="none" stroke="var(--knopf)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const FRAGEN = [
+  {feld: "Lust_auf", frage: "Worauf hast du gerade am meisten Lust?", wahl: [LESEN, BENUTZEN, ERLEBEN, ZEIT]},
+  {feld: "Nervt", frage: "Was nervt dich fast jeden Tag ein kleines bisschen?", hinweis: "Zum Beispiel ein stumpfes Messer oder kalte Füße am Schreibtisch."},
+  {feld: "Nicht_geschafft", frage: "Was wolltest du dieses Jahr machen und bist nicht dazu gekommen?", hinweis: "Groß oder klein, beides zählt."},
+  {feld: "Zeit_vergessen", frage: "Wobei vergisst du die Zeit?", hinweis: "Darf auch etwas sein, das sonst keiner versteht."},
+  {feld: "Nie_gegönnt", frage: "Was gönnst du dir nie, obwohl du es gern hättest?", hinweis: "Kleinigkeiten sind hier am spannendsten."},
+  {feld: "Auf_keinen_Fall", frage: "Was soll es bitte auf keinen Fall sein?", hinweis: "Sei ehrlich, das hilft mir am meisten."},
+  {feld: "Zusatz", je: {
+    [LESEN]: {frage: "Welches Buch hat dich zuletzt so richtig gepackt?", hinweis: "Eine Serie oder ein Podcast geht auch."},
+    [BENUTZEN]: {frage: "Was benutzt du jeden Tag, obwohl es längst ersetzt gehört?", hinweis: "Schau dich ruhig kurz um."},
+    [ERLEBEN]: {frage: "Wie sieht für dich ein richtig guter freier Tag aus?", hinweis: "Aufregend, faul, allein oder zu zehnt, alles ist gut."},
+    [ZEIT]: {frage: "Was haben wir viel zu lange nicht gemacht?", hinweis: "Oder noch nie."},
+  }},
+];
+const ANZAHL = FRAGEN.length;
+
+const $ = id => document.getElementById(id);
+const el = (tag, eigenschaften = {}, ...kinder) => {
+  const e = Object.assign(document.createElement(tag), eigenschaften);
+  e.append(...kinder);
+  return e;
+};
+
+// Antworten überstehen ein versehentliches Neuladen und sind weg, sobald der Tab zu ist.
+let stand = {name: "", antworten: {}, gesendet: false};
+try { stand = {...stand, ...JSON.parse(sessionStorage.getItem("geschenk") || "{}")}; } catch {}
+const merken = () => { try { sessionStorage.setItem("geschenk", JSON.stringify(stand)); } catch {} };
+
+const frageNr = n => { const f = FRAGEN[n - 1]; return f.je ? {...f, ...f.je[stand.antworten.Lust_auf]} : f; };
+const beantwortet = n => FRAGEN[n - 1].feld in stand.antworten;
+
+function schritt() {
+  if (stand.gesendet) return ANZAHL + 1;
+  let n = Number(location.hash.slice(1));
+  if (!stand.name || !(n >= 1 && n <= ANZAHL)) return 0;
+  while (n > 1 && !beantwortet(n - 1)) n--;
+  return n;
+}
+function gehe(n) {
+  const ziel = n > ANZAHL ? "#danke" : n ? "#" + n : "#start";
+  if (location.hash === ziel) zeichne(); else location.hash = ziel;
+}
+
+function packe(stufe) {
+  for (const g of document.querySelectorAll("#paket [data-ab]")) g.classList.toggle("da", stufe >= g.dataset.ab);
+  for (const g of document.querySelectorAll("#paket [data-bis]")) g.classList.toggle("weg", stufe > g.dataset.bis);
+  const fuer = $("fuer");
+  fuer.textContent = "Für " + stand.name;
+  fuer.setAttribute("font-size", 24);
+  fuer.setAttribute("font-size", Math.min(24, 24 * 98 / (fuer.getComputedTextLength() || 98)));
+}
+
+function zeige(seite, ...teile) {
+  document.body.dataset.seite = seite;
+  $("inhalt").replaceChildren(...teile);
+  scrollTo(0, 0);
+}
+const titel = text => el("h1", {tabIndex: -1, textContent: text});
+const absatz = (text, klasse = "") => el("p", {className: klasse, textContent: text});
+
+function zeichne() {
+  const n = schritt();
+  $("zurueck").hidden = n === 0 || n > ANZAHL;
+  $("stand").textContent = n >= 1 && n <= ANZAHL ? `Frage ${n} von ${ANZAHL}` : "";
+  packe(n === 0 ? 0 : n - 1);
+
+  if (n === 0) return zeichneStart();
+  if (n > ANZAHL) return zeichneDanke();
+
+  const f = frageNr(n);
+  const kopf = titel(f.frage);
+  if (f.wahl) {
+    const wahl = el("div", {className: "wahl"});
+    for (const w of f.wahl) {
+      const b = el("button", {type: "button", onclick: () => antworte(n, w)});
+      b.setAttribute("aria-pressed", stand.antworten[f.feld] === w);
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${BILDER[w]}</svg>`;
+      b.append(el("span", {textContent: w}));
+      wahl.append(b);
+    }
+    zeige("frage", kopf, wahl);
+    kopf.focus({preventScroll: true});
+    return;
+  }
+
+  const feld = el("textarea", {id: "antwort", rows: 3, maxLength: 1500, value: stand.antworten[f.feld] || ""});
+  feld.setAttribute("aria-label", f.frage);
+  const weiter = el("button", {id: "weiter", className: "knopf", type: "submit", textContent: n === ANZAHL ? "Fertig" : "Weiter"});
+  const pruefe = () => { weiter.disabled = !feld.value.trim(); };
+  feld.oninput = pruefe;
+  pruefe();
+  const maus = matchMedia("(pointer:fine)").matches;
+  if (maus) feld.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!weiter.disabled) $("form").requestSubmit(); } };
+  zeige("frage", kopf, absatz(f.hinweis, "leise"), feld,
+    el("div", {className: "tasten"}, weiter,
+      el("button", {id: "leer", className: "text", type: "button", textContent: "Fällt mir nichts ein", onclick: () => antworte(n, "")})));
+  (maus ? feld : kopf).focus({preventScroll: true});
+}
+
+function zeichneStart() {
+  const name = el("input", {id: "name", type: "text", maxLength: 40, placeholder: "Dein Name", value: stand.name, autocomplete: "given-name", autocapitalize: "words", enterKeyHint: "go"});
+  const los = el("button", {id: "los", className: "knopf", type: "submit", textContent: "Los geht’s"});
+  const pruefe = () => { los.disabled = !name.value.trim(); };
+  name.oninput = pruefe;
+  pruefe();
+  zeige("start",
+    titel("Dein Geschenk ist noch leer."),
+    absatz("Dieses Jahr schenke ich dir etwas Kleines, das wirklich zu dir passt. Dafür brauche ich zwei Minuten von dir."),
+    el("div", {className: "schild"}, el("label", {}, "Für", name), el("p", {}, "Von", el("b", {textContent: "Sebastian"}))),
+    el("div", {className: "tasten"}, los),
+    absatz("Deine Antworten kommen über den Formular-Dienst form.taxi per Mail zu mir. Beim Ideenfinden hilft mir eine KI.", "leise klein"));
+}
+
+function zeichneDanke() {
+  const teile = [titel(`Danke, ${stand.name}.`), absatz("Deine Antworten sind bei mir. Jetzt bin ich dran.")];
+  if (LOKAL) teile.push(absatz("Vorschau auf dem Mac, es wurde nichts verschickt.", "leise klein"));
+  zeige("danke", ...teile);
+  $("inhalt").firstChild.focus({preventScroll: true});
+}
+
+function zeichneFehler() {
+  $("zurueck").hidden = false;
+  $("stand").textContent = "";
+  zeige("frage",
+    titel("Das Senden hat nicht geklappt."),
+    absatz("Deine Antworten sind noch da. Versuch es noch mal oder schick sie mir einfach per WhatsApp.", "leise"),
+    el("div", {className: "tasten"},
+      el("button", {id: "nochmal", className: "knopf", type: "button", textContent: "Noch mal versuchen", onclick: schicke}),
+      el("a", {id: "whatsapp", className: "text", href: "https://wa.me/?text=" + encodeURIComponent(alsText()), textContent: "Per WhatsApp an mich schicken"})));
+  $("inhalt").firstChild.focus({preventScroll: true});
+}
+
+const alsText = () => [`Geschenk-Fragen, Antworten von ${stand.name}`,
+  ...FRAGEN.map((_, i) => { const f = frageNr(i + 1); return `${i + 1}. ${f.frage}\n${stand.antworten[f.feld] || "(nichts eingefallen)"}`; })].join("\n\n");
+
+function antworte(n, text) {
+  const vorher = stand.antworten.Lust_auf;
+  stand.antworten[FRAGEN[n - 1].feld] = text;
+  if (n === 1 && vorher !== text) delete stand.antworten.Zusatz;
+  merken();
+  if (n < ANZAHL) gehe(n + 1); else schicke();
+}
+
+async function schicke() {
+  for (const b of $("inhalt").querySelectorAll("button")) b.disabled = true;
+  const knopf = $("weiter") || $("nochmal");
+  if (knopf) knopf.textContent = "Wird verschickt …";
+  let ok = LOKAL;
+  try {
+    if (!LOKAL) {
+      const daten = new FormData();
+      daten.append("Name", stand.name);
+      for (let i = 1; i <= ANZAHL; i++) {
+        const f = frageNr(i);
+        if (f.je) daten.append("Zusatzfrage", f.frage);
+        daten.append(f.feld, stand.antworten[f.feld] || "(nichts eingefallen)");
+      }
+      daten.append("_subject", `Geschenk-App: Antworten von ${stand.name}`);
+      daten.append("_lang", "de");
+      daten.append("_gotcha", $("falle").value);
+      const antwort = await fetch("https://form.taxi/s/" + FORM_CODE, {
+        method: "POST", headers: {Accept: "application/json"}, body: daten,
+        signal: AbortSignal.timeout?.(20000),
+      });
+      ok = antwort.ok && (await antwort.json()).success === true;
+    }
+  } catch {}
+  if (!ok) return zeichneFehler();
+  stand = {name: stand.name, antworten: {}, gesendet: true};
+  merken();
+  gehe(ANZAHL + 1);
+}
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const n = schritt();
+  if (n === 0) {
+    const name = $("name").value.trim();
+    if (!name) return;
+    stand.name = name;
+    merken();
+    gehe(1);
+  } else if ($("antwort")?.value.trim()) {
+    antworte(n, $("antwort").value.trim());
+  }
+};
+$("zurueck").onclick = () => $("nochmal") ? zeichne() : gehe(schritt() - 1);
+addEventListener("hashchange", zeichne);
+
+// Nur lokal: Taste P wechselt das Papier, ?papier=2 stellt es fest ein.
+if (LOKAL) {
+  const PAPIERE = ["Kirschrot", "Tannengrün", "Winterblau"];
+  let nr = Number(new URLSearchParams(location.search).get("papier")) || 1, uhr;
+  const setze = () => { document.documentElement.dataset.papier = nr; };
+  setze();
+  addEventListener("keydown", e => {
+    if (e.key.toLowerCase() !== "p" || e.metaKey || e.ctrlKey || e.altKey || e.target.matches("input,textarea")) return;
+    nr = nr % PAPIERE.length + 1;
+    setze();
+    $("toast").textContent = `Papier ${nr} von ${PAPIERE.length}: ${PAPIERE[nr - 1]}`;
+    $("toast").classList.add("an");
+    clearTimeout(uhr);
+    uhr = setTimeout(() => $("toast").classList.remove("an"), 1800);
+  });
+}
+
+zeichne();
+}
+</script>
+</body>
+</html>
